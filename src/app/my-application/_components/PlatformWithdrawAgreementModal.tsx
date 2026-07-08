@@ -15,7 +15,6 @@ export type VendorAgreementInfo = {
 };
 
 const AGREEMENT_VERSION = "V.09.890";
-const TOTAL_PAGES = 5;
 
 function detectBrowser(ua: string) {
   if (ua.includes("Firefox")) return "Firefox";
@@ -121,7 +120,6 @@ export function PlatformWithdrawAgreementModal({
   onAccept: () => void;
   accepting?: boolean;
 }) {
-  const [page, setPage] = useState(1);
   const [checks, setChecks] = useState([false, false, false, false]);
   const [now] = useState(() => new Date());
 
@@ -146,7 +144,6 @@ export function PlatformWithdrawAgreementModal({
 
   useEffect(() => {
     if (!open) {
-      setPage(1);
       setChecks([false, false, false, false]);
     }
   }, [open]);
@@ -163,7 +160,6 @@ export function PlatformWithdrawAgreementModal({
   if (!open) return null;
 
   const allChecked = checks.every(Boolean);
-  const isLastPage = page === TOTAL_PAGES;
 
   return (
     <div
@@ -179,64 +175,59 @@ export function PlatformWithdrawAgreementModal({
         style={{ paddingBottom: "max(0px, env(safe-area-inset-bottom, 0px))" }}
       >
         <div className="flex-1 overflow-y-auto px-5 py-6 sm:px-8 sm:py-8">
-          {page === 1 ? (
-            <div className="space-y-5 text-sm leading-relaxed text-zinc-800">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/images/play24x-logo.png"
-                alt="PLAY24X"
-                className="h-8 w-auto object-contain"
-              />
-              <h2 className="text-center text-base font-bold uppercase tracking-wide text-zinc-900 sm:text-lg">
-                Platinum Wallet Vendor Agreement
-              </h2>
-              <AgreementMeta agreementNo={agreementNo} effectiveDate={effectiveDate} />
-              <p>
-                By clicking <strong>I Agree &amp; Activate My Vendor Account</strong>, you
-                confirm you have read, understood and legally accepted this Agreement. Your
-                electronic acceptance has the same legal effect as a handwritten signature.
+          <div className="space-y-5 text-sm leading-relaxed text-zinc-800">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/play24x-logo.png"
+              alt="PLAY24X"
+              className="h-8 w-auto object-contain"
+            />
+            <h2 className="text-center text-base font-bold uppercase tracking-wide text-zinc-900 sm:text-lg">
+              Platinum Wallet Vendor Agreement
+            </h2>
+            <AgreementMeta agreementNo={agreementNo} effectiveDate={effectiveDate} />
+            <p>
+              By clicking <strong>I Agree &amp; Activate My Vendor Account</strong>, you
+              confirm you have read, understood and legally accepted this Agreement. Your
+              electronic acceptance has the same legal effect as a handwritten signature.
+            </p>
+            <div>
+              <p className="font-bold">1. Parties</p>
+              <p className="mt-2">Between</p>
+              <p className="mt-2">
+                <strong>1. PLAY24X</strong> - Play24x technologies Pvt. Ltd. (&quot;Company&quot;)
               </p>
-              <div>
-                <p className="font-bold">1. Parties</p>
-                <p className="mt-2">Between</p>
-                <p className="mt-2">
-                  <strong>1. PLAY24X</strong> - Play24x technologies Pvt. Ltd. (&quot;Company&quot;)
-                </p>
-                <p className="mt-3 font-semibold">AND</p>
-                <p className="mt-2">
-                  <strong>2. Vendor</strong>
-                  {val(vendor.vendorName) ? ` - ${val(vendor.vendorName)}` : ""} (&quot;Vendor&quot;)
-                </p>
-                <ul className="mt-2 list-none space-y-1 pl-0">
-                  <VendorDetailRow label="Company Name" value={vendor.companyName} />
-                  <VendorDetailRow
-                    label="Authorized Representative"
-                    value={vendor.authorizedRep}
-                  />
-                  <VendorDetailRow label="Address" value={vendor.address} />
-                  <VendorDetailRow label="Country" value={vendor.country} />
-                  <VendorDetailRow label="Phone" value={vendor.phone} />
-                  <VendorDetailRow label="Email" value={vendor.email} />
-                  <VendorDetailRow label="Telegram ID" value={vendor.telegramId} />
-                </ul>
-              </div>
-              <div>
-                <p className="font-bold">3. Purpose</p>
-                <p className="mt-2">
-                  Authorizes the Vendor to provide deposit activation and withdrawal processing
-                  services according to PLAY24X policies.
-                </p>
-              </div>
-              <div>
-                <p className="font-bold">4. Vendor Category</p>
-                <p className="mt-2">The Vendor is appointed as a:</p>
-                <p className="mt-1 font-semibold">Platinum Wallet Vendor</p>
-              </div>
+              <p className="mt-3 font-semibold">AND</p>
+              <p className="mt-2">
+                <strong>2. Vendor</strong>
+                {val(vendor.vendorName) ? ` - ${val(vendor.vendorName)}` : ""} (&quot;Vendor&quot;)
+              </p>
+              <ul className="mt-2 list-none space-y-1 pl-0">
+                <VendorDetailRow label="Company Name" value={vendor.companyName} />
+                <VendorDetailRow
+                  label="Authorized Representative"
+                  value={vendor.authorizedRep}
+                />
+                <VendorDetailRow label="Address" value={vendor.address} />
+                <VendorDetailRow label="Country" value={vendor.country} />
+                <VendorDetailRow label="Phone" value={vendor.phone} />
+                <VendorDetailRow label="Email" value={vendor.email} />
+                <VendorDetailRow label="Telegram ID" value={vendor.telegramId} />
+              </ul>
             </div>
-          ) : null}
-
-          {page === 2 ? (
-            <div className="space-y-5 text-sm leading-relaxed text-zinc-800">
+            <div>
+              <p className="font-bold">3. Purpose</p>
+              <p className="mt-2">
+                Authorizes the Vendor to provide deposit activation and withdrawal processing
+                services according to PLAY24X policies.
+              </p>
+            </div>
+            <div>
+              <p className="font-bold">4. Vendor Category</p>
+              <p className="mt-2">The Vendor is appointed as a:</p>
+              <p className="mt-1 font-semibold">Platinum Wallet Vendor</p>
+            </div>
+            <div>
               <div>
                 <p className="font-bold">5. Services</p>
                 <p className="mt-2">The Vendor agrees to:</p>
@@ -285,10 +276,7 @@ export function PlatformWithdrawAgreementModal({
                 </ul>
               </div>
             </div>
-          ) : null}
-
-          {page === 3 ? (
-            <div className="space-y-5 text-sm leading-relaxed text-zinc-800">
+            <div>
               <div>
                 <p className="font-bold">8. Wallet Refill Requirement</p>
                 <p className="mt-2">
@@ -342,10 +330,7 @@ export function PlatformWithdrawAgreementModal({
                 <p className="font-bold">12. Confidentiality</p>
               </div>
             </div>
-          ) : null}
-
-          {page === 4 ? (
-            <div className="space-y-5 text-sm leading-relaxed text-zinc-800">
+            <div>
               <div>
                 <p className="font-bold">12. Confidentiality</p>
                 <p className="mt-2">
@@ -393,10 +378,7 @@ export function PlatformWithdrawAgreementModal({
                 />
               </div>
             </div>
-          ) : null}
-
-          {page === 5 ? (
-            <div className="space-y-5 text-sm leading-relaxed text-zinc-800">
+            <div>
               <FinancialSummaryTable
                 rows={[
                   { item: "Credit Amount", value: "USD 1,250" },
@@ -457,64 +439,28 @@ export function PlatformWithdrawAgreementModal({
                 ))}
               </div>
             </div>
-          ) : null}
+          </div>
         </div>
 
         <div className="relative border-t border-zinc-200 bg-white px-5 py-4 sm:px-8">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex justify-center sm:justify-start">
-              <div className="inline-flex items-center gap-2 rounded-full bg-zinc-900 px-3 py-1.5 text-sm font-medium text-white shadow">
-                <button
-                  type="button"
-                  onClick={() => setPage((p) => Math.max(1, p - 1))}
-                  disabled={page <= 1}
-                  className="rounded p-0.5 hover:bg-white/10 disabled:opacity-40"
-                  aria-label="Previous page"
-                >
-                  ‹
-                </button>
-                <span className="tabular-nums">
-                  {page} / {TOTAL_PAGES}
-                </span>
-                <button
-                  type="button"
-                  onClick={() => setPage((p) => Math.min(TOTAL_PAGES, p + 1))}
-                  disabled={page >= TOTAL_PAGES}
-                  className="rounded p-0.5 hover:bg-white/10 disabled:opacity-40"
-                  aria-label="Next page"
-                >
-                  ›
-                </button>
-              </div>
-            </div>
-
-            {isLastPage ? (
-              <div className="flex gap-3">
-                <button
-                  type="button"
-                  onClick={onClose}
-                  className="inline-flex h-11 flex-1 items-center justify-center rounded-lg border border-zinc-200 bg-white px-5 text-sm font-semibold text-zinc-800 hover:bg-zinc-50 sm:flex-none"
-                >
-                  Decline
-                </button>
-                <button
-                  type="button"
-                  onClick={onAccept}
-                  disabled={!allChecked || accepting}
-                  className="inline-flex h-11 flex-1 items-center justify-center rounded-lg bg-emerald-700 px-5 text-sm font-semibold text-white shadow-sm hover:bg-emerald-800 disabled:opacity-50 sm:flex-none"
-                >
-                  {accepting ? "Submitting…" : "Accept & Continue"}
-                </button>
-              </div>
-            ) : (
+            <div className="flex w-full justify-end gap-3">
               <button
                 type="button"
-                onClick={() => setPage((p) => Math.min(TOTAL_PAGES, p + 1))}
+                onClick={onClose}
+                className="inline-flex h-11 flex-1 items-center justify-center rounded-lg border border-zinc-200 bg-white px-5 text-sm font-semibold text-zinc-800 hover:bg-zinc-50 sm:flex-none"
+              >
+                Decline
+              </button>
+              <button
+                type="button"
+                onClick={onAccept}
+                disabled={!allChecked || accepting}
                 className="inline-flex h-11 w-full items-center justify-center rounded-lg bg-emerald-700 text-sm font-semibold text-white shadow-sm hover:bg-emerald-800 sm:w-auto sm:px-6"
               >
-                Continue
+                {accepting ? "Submitting…" : "Accept & Continue"}
               </button>
-            )}
+            </div>
           </div>
         </div>
       </div>

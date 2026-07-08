@@ -71,12 +71,6 @@ export function PlatformWithdrawCard({
     <>
       <section className="overflow-hidden rounded-2xl border border-emerald-900/10 bg-white shadow-[0_8px_24px_rgba(27,67,50,0.06)] ring-1 ring-emerald-900/[0.03]">
         <div className="flex flex-col items-center px-5 py-6 text-center">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/images/platform-withdraw-apply.png"
-            alt=""
-            className="mb-5 h-36 w-auto object-contain"
-          />
           <p className="mb-5 max-w-xs text-sm font-medium leading-relaxed text-zinc-800">
             To withdraw from platform you need to agree on our terms &amp; agreements
           </p>
