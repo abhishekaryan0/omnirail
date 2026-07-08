@@ -21,6 +21,7 @@ import {
   TransactionTruncationNotice,
   useClientTablePagination,
 } from "./_components/table-pagination";
+import { PlatformWithdrawCard } from "./_components/PlatformWithdrawCard";
 import {
   DashTab,
   FinanceRow,
@@ -513,6 +514,33 @@ export default function MyApplicationPage() {
     const tier = getCommissionTier(cashIn);
     return { cashIn, cashOut, balance, tier, commission, availableCommission, actSeconds };
   }, [financeSummary]);
+
+  const vendorAgreementInfo = useMemo(() => {
+    const first = application?.firstName?.trim() ?? "";
+    const last = application?.lastName?.trim() ?? "";
+    const vendorName = [first, last].filter(Boolean).join(" ");
+    const companyName = application?.platformDetails?.platformName?.trim() ?? "";
+    const holderName = application?.bankDetails?.holderName?.trim() ?? "";
+    return {
+      vendorName,
+      companyName,
+      authorizedRep: holderName || vendorName,
+      address: application?.address?.trim() ?? "",
+      country: application?.country?.trim() ?? "",
+      phone:
+        application?.whatsappNumber?.trim() ||
+        application?.mobileNumber?.trim() ||
+        mobile?.trim() ||
+        "",
+      email: "",
+      telegramId: application?.telegramId?.trim() ?? "",
+      vendorId:
+        companyName ||
+        application?.brandRelation?.usernameInPlatform?.trim() ||
+        application?.id ||
+        "",
+    };
+  }, [application, mobile]);
 
   function formatAct(seconds: number | null) {
     if (seconds == null || !Number.isFinite(seconds)) return "—";
@@ -1545,6 +1573,11 @@ export default function MyApplicationPage() {
                     </button>
                   </div>
                 </Section>
+
+                {finance.tier.id === "PLATINUM" && mobile ? (
+                  <PlatformWithdrawCard mobile={mobile} vendor={vendorAgreementInfo} />
+                ) : null}
+
                 <Section title="Status">
                   <div className="flex items-center justify-between gap-3">
                     <p className="text-sm font-medium text-zinc-600">Current status</p>

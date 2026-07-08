@@ -23,6 +23,12 @@ enum TransactionStatus {
   DECLINED
 }
 
+enum PlatformWithdrawStatus {
+  PENDING
+  APPROVED
+  DECLINED
+}
+
 model User {
   id        String   @id @default(cuid())
   mobile    String   @unique
@@ -34,6 +40,7 @@ model User {
   transactions Transaction[]
   notifications Notification[]
   pushSubscriptions PushSubscription[]
+  platformWithdrawRequest PlatformWithdrawRequest?
 }
 
 model Notification {
@@ -173,6 +180,18 @@ model PlatformDetails {
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+}
+
+model PlatformWithdrawRequest {
+  id     String                 @id @default(cuid())
+  userId String                 @unique
+  user   User                   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  status PlatformWithdrawStatus @default(PENDING)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([status, createdAt])
 }
 
 model BrandRelation {
