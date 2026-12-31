@@ -3,7 +3,7 @@
 import Script from "next/script";
 import { useCallback, useEffect, useState } from "react";
 
-const AUTH_STORAGE_KEY = "play24x:auth:mobile";
+const AUTH_STORAGE_KEY = "omnirail:auth:mobile";
 const SALESMARTLY_SCRIPT_SRC =
   "https://plugin-code.salesmartly.com/js/project_640821_696078_1775544257.js";
 

@@ -42,15 +42,15 @@ export function AdminHeader({
           <div className="flex min-w-0 gap-4 sm:gap-5">
             <Link
               href="/"
-              className="shrink-0 self-start rounded-lg pt-0.5 ring-emerald-900/5 transition hover:ring-2"
+              className="shrink-0 self-start rounded-lg bg-black px-2.5 py-1.5 shadow-sm ring-emerald-900/5 transition hover:ring-2"
             >
               <Image
-                src="/images/play24x-logo.png"
-                alt="Play24X"
-                width={152}
-                height={62}
+                src="/images/omnirail-logo.png"
+                alt="OmniRail"
+                width={170}
+                height={40}
                 priority
-                className="h-11 w-auto sm:h-12"
+                className="h-8 w-auto sm:h-9"
               />
             </Link>
             <div className="min-w-0 border-l border-emerald-200/90 pl-4 sm:pl-5">

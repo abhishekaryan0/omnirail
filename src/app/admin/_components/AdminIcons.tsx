@@ -1,4 +1,4 @@
-/** Inline SVGs — emerald / zinc to match Play24X admin theme */
+/** Inline SVGs — emerald / zinc to match OmniRail admin theme */
 
 export function IconRefresh({ className }: { className?: string }) {
   return (

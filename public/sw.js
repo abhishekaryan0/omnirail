@@ -6,11 +6,11 @@ self.addEventListener("push", (event) => {
     payload = { title: "Notification", body: event.data?.text?.() };
   }
 
-  const title = payload.title || "Play24X";
+  const title = payload.title || "OmniRail";
   const options = {
     body: payload.body || payload.message || "",
-    icon: payload.icon || "/icon.png",
-    badge: payload.badge || "/icon.png",
+    icon: payload.icon || "/images/omnirail-icon.png",
+    badge: payload.badge || "/images/omnirail-icon.png",
     data: payload.data || {},
   };
 

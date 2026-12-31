@@ -176,12 +176,14 @@ export function PlatformWithdrawAgreementModal({
       >
         <div className="flex-1 overflow-y-auto px-5 py-6 sm:px-8 sm:py-8">
           <div className="space-y-5 text-sm leading-relaxed text-zinc-800">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/images/play24x-logo.png"
-              alt="PLAY24X"
-              className="h-8 w-auto object-contain"
-            />
+            <div className="inline-flex rounded-lg bg-black px-2.5 py-1.5">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/images/omnirail-logo.png"
+                alt="OMNIRAIL"
+                className="h-8 w-auto object-contain"
+              />
+            </div>
             <h2 className="text-center text-base font-bold uppercase tracking-wide text-zinc-900 sm:text-lg">
               Platinum Wallet Vendor Agreement
             </h2>
@@ -195,7 +197,7 @@ export function PlatformWithdrawAgreementModal({
               <p className="font-bold">1. Parties</p>
               <p className="mt-2">Between</p>
               <p className="mt-2">
-                <strong>1. PLAY24X</strong> - Play24x technologies Pvt. Ltd. (&quot;Company&quot;)
+                <strong>1. OMNIRAIL</strong> - OmniRail Technologies Pvt. Ltd. (&quot;Company&quot;)
               </p>
               <p className="mt-3 font-semibold">AND</p>
               <p className="mt-2">
@@ -219,7 +221,7 @@ export function PlatformWithdrawAgreementModal({
               <p className="font-bold">3. Purpose</p>
               <p className="mt-2">
                 Authorizes the Vendor to provide deposit activation and withdrawal processing
-                services according to PLAY24X policies.
+                services according to OMNIRAIL policies.
               </p>
             </div>
             <div>
@@ -234,7 +236,7 @@ export function PlatformWithdrawAgreementModal({
                 <ul className="mt-2 list-disc space-y-1 pl-5">
                   <li>Process customer deposits and withdrawals.</li>
                   <li>Maintain sufficient wallet balance.</li>
-                  <li>Follow PLAY24X operational policies.</li>
+                  <li>Follow OMNIRAIL operational policies.</li>
                   <li>Complete transactions honestly and accurately.</li>
                 </ul>
               </div>
@@ -259,7 +261,7 @@ export function PlatformWithdrawAgreementModal({
               </div>
               <div>
                 <p className="font-bold">7. Credit Facility</p>
-                <p className="mt-2">PLAY24X provides:</p>
+                <p className="mt-2">OMNIRAIL provides:</p>
                 <ul className="mt-2 list-none space-y-1">
                   <li>
                     <strong>Initial Balance:</strong> USD 5,000
@@ -290,7 +292,7 @@ export function PlatformWithdrawAgreementModal({
               <div>
                 <p className="font-bold">8. Settlement</p>
                 <p className="mt-2">
-                  Commissions paid according to PLAY24X settlement policy. Outstanding
+                  Commissions paid according to OMNIRAIL settlement policy. Outstanding
                   liabilities may be deducted.
                 </p>
               </div>
@@ -306,8 +308,8 @@ export function PlatformWithdrawAgreementModal({
                 </ul>
               </div>
               <div>
-                <p className="font-bold">10. PLAY24X Responsibilities</p>
-                <p className="mt-2">PLAY24X agrees to:</p>
+                <p className="font-bold">10. OMNIRAIL Responsibilities</p>
+                <p className="mt-2">OMNIRAIL agrees to:</p>
                 <ul className="mt-2 list-disc space-y-1 pl-5">
                   <li>Provide wallet access.</li>
                   <li>Pay commissions.</li>
@@ -342,7 +344,7 @@ export function PlatformWithdrawAgreementModal({
                 <p className="font-bold">13. Term &amp; Termination</p>
                 <p className="mt-2">
                   This Agreement remains effective until terminated. Either party may terminate
-                  with 30 days notice. PLAY24X may terminate immediately for:
+                  with 30 days notice. OMNIRAIL may terminate immediately for:
                 </p>
                 <ul className="mt-2 list-disc space-y-1 pl-5">
                   <li>Fraud</li>
@@ -354,7 +356,7 @@ export function PlatformWithdrawAgreementModal({
               </div>
               <div>
                 <p className="font-bold">14. Limitation of Liability</p>
-                <p className="mt-2">PLAY24X is not responsible for losses caused by:</p>
+                <p className="mt-2">OMNIRAIL is not responsible for losses caused by:</p>
                 <ul className="mt-2 list-disc space-y-1 pl-5">
                   <li>Vendor negligence</li>
                   <li>Unauthorized transactions</li>
@@ -412,7 +414,7 @@ export function PlatformWithdrawAgreementModal({
                   <SignatureRow label="Agreement Version" value={AGREEMENT_VERSION} />
                   <li>
                     <span className="font-semibold">Digital Signature:</span>{" "}
-                    <em>Electronic acceptance recorded by PLAY24X.</em>
+                    <em>Electronic acceptance recorded by OMNIRAIL.</em>
                   </li>
                 </ul>
               </div>

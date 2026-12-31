@@ -192,14 +192,16 @@ export default function AdminPage() {
   if (!sessionChecked) {
     return (
       <div className="flex min-h-[100dvh] flex-col items-center justify-center gap-5 bg-gradient-to-b from-emerald-50/50 via-white to-zinc-50">
-        <Image
-          src="/images/play24x-logo.png"
-          alt="Play24X"
-          width={140}
-          height={56}
-          priority
-          className="h-12 w-auto opacity-90"
-        />
+        <div className="rounded-xl bg-black px-3 py-2 shadow-sm">
+          <Image
+            src="/images/omnirail-logo.png"
+            alt="OmniRail"
+            width={170}
+            height={40}
+            priority
+            className="h-9 w-auto opacity-95"
+          />
+        </div>
         <div
           className="h-9 w-9 animate-spin rounded-full border-2 border-emerald-200 border-t-[#1b4332]"
           aria-hidden
@@ -214,12 +216,13 @@ export default function AdminPage() {
       <AdminLoginShell>
         <div className="rounded-2xl border border-zinc-200/90 bg-white p-8 shadow-[0_12px_40px_rgba(27,67,50,0.1)] ring-1 ring-emerald-900/[0.06]">
           <div className="mb-8 flex items-start gap-4">
-            <div className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-emerald-500/15 ring-1 ring-emerald-600/15">
+            <div className="grid h-14 w-14 shrink-0 place-items-center overflow-hidden rounded-2xl bg-black ring-1 ring-zinc-900/15">
               <Image
-                src="/images/frame.png"
-                alt=""
-                width={30}
-                height={30}
+                src="/images/omnirail-icon.png"
+                alt="OmniRail"
+                width={44}
+                height={44}
+                className="h-11 w-11 object-contain"
               />
             </div>
             <div>
@@ -227,7 +230,7 @@ export default function AdminPage() {
                 Admin sign in
               </h1>
               <p className="mt-1 text-sm text-zinc-500">
-                Play24X operations — secure access only
+                OmniRail operations — secure access only
               </p>
             </div>
           </div>

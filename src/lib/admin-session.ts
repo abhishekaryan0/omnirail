@@ -40,7 +40,7 @@ export function verifyAdminSession(token: string, secret: string): boolean {
  * Defaults to match common local setup so admin login works without env.
  */
 export function getAdminSecret(): string {
-  return process.env.NEXTAUTH_SECRET?.trim() || "playx24_secret";
+  return process.env.NEXTAUTH_SECRET?.trim() || "omnirail_secret";
 }
 
 /** Use Secure cookies only when the app is served over HTTPS (see NEXTAUTH_URL). */

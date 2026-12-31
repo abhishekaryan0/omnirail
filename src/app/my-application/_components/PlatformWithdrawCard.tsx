@@ -7,7 +7,7 @@ import {
 } from "./PlatformWithdrawAgreementModal";
 
 function storageKey(mobile: string) {
-  return `play24x:platform-withdraw:${mobile}`;
+  return `omnirail:platform-withdraw:${mobile}`;
 }
 
 export function PlatformWithdrawCard({

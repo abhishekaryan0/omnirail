@@ -28,14 +28,14 @@ export function ApplicationHeader({
 
         <div className="relative flex flex-col gap-4 sm:gap-5 lg:flex-row lg:items-start lg:justify-between lg:gap-8">
           <div className="min-w-0 flex-1 space-y-2 sm:space-y-3 lg:pr-4">
-            <Link href="/" className="inline-flex w-fit max-w-full">
+            <Link href="/" className="inline-flex w-fit max-w-full rounded-lg bg-black px-2.5 py-1.5 shadow-sm">
               <Image
-                src="/images/play24x-logo.png"
-                alt="Play24X"
-                width={190}
-                height={76}
+                src="/images/omnirail-logo.png"
+                alt="OmniRail"
+                width={200}
+                height={47}
                 priority
-                className="h-auto w-[min(100%,160px)] sm:w-[min(100%,190px)]"
+                className="h-auto w-[min(100%,170px)] sm:w-[min(100%,210px)]"
               />
             </Link>
             <h1 className="text-xl font-semibold tracking-tight text-zinc-900 sm:text-2xl">

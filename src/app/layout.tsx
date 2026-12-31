@@ -2,10 +2,10 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Play24X Application",
-  description: "Play24X Application",
+  title: "OmniRail Application",
+  description: "OmniRail Application — Payment Gateway",
   icons: {
-    icon: "/images/frame.png",
+    icon: "/images/omnirail-icon.png",
   },
 };
 

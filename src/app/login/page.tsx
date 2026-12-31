@@ -22,35 +22,69 @@ export default function LoginPage() {
   return (
     <div className="min-h-[100dvh] bg-[var(--app-bg)]">
       <div className="mx-auto grid min-h-[100dvh] w-full max-w-[1400px] grid-cols-1 lg:grid-cols-2">
-        <aside className="relative hidden overflow-hidden bg-[#0d2818] lg:block">
-          <Image
-            src="/images/login-wallet-agent.png"
-            alt="Become a Wallet Agent — Earn More. Serve More. Grow More."
-            fill
-            priority
-            className="object-contain object-center"
-          />
+        <aside className="relative hidden flex-col justify-between bg-[#0a0f0d] p-10 text-white lg:flex lg:p-14">
+          <div className="inline-flex w-fit rounded-xl bg-black px-3 py-2 ring-1 ring-white/10">
+            <Image
+              src="/images/omnirail-logo.png"
+              alt="OmniRail"
+              width={210}
+              height={50}
+              priority
+              className="h-10 w-auto"
+            />
+          </div>
+
+          <div className="max-w-md space-y-4">
+            <h2 className="text-3xl font-semibold tracking-tight text-white">
+              OmniRail Payment Gateway
+            </h2>
+            <p className="text-sm leading-relaxed text-zinc-300">
+              Manage wallet and referral agent applications, track approvals,
+              and handle transactions from one simple portal.
+            </p>
+            <ul className="space-y-2.5 pt-2 text-sm text-zinc-300">
+              <li className="flex items-center gap-2.5">
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                Fast digital agent onboarding
+              </li>
+              <li className="flex items-center gap-2.5">
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                Transparent commission tracking
+              </li>
+              <li className="flex items-center gap-2.5">
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                Secure account &amp; wallet management
+              </li>
+            </ul>
+          </div>
+
+          <p className="text-xs text-zinc-500">
+            &copy; {new Date().getFullYear()} OmniRail. All rights reserved.
+          </p>
         </aside>
 
         <main className="app-shell-pad flex items-center justify-center px-4 py-8 sm:px-6 sm:py-10 lg:px-16">
           <div className="w-full max-w-md">
             <div className="mb-6 flex items-center justify-between gap-3 lg:mb-8 lg:justify-start">
               <div className="flex items-center gap-3">
-                <div className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-emerald-500/15">
+                <div className="grid h-12 w-12 shrink-0 place-items-center overflow-hidden rounded-2xl bg-black ring-1 ring-zinc-900/10">
                   <Image
-                    src="/images/frame.png"
-                    alt=""
-                    width={28}
-                    height={28}
+                    src="/images/omnirail-icon.png"
+                    alt="OmniRail"
+                    width={40}
+                    height={40}
+                    className="h-10 w-10 object-contain"
                   />
                 </div>
-                <Image
-                  src="/images/play24x-logo.png"
-                  alt="Play24X"
-                  width={140}
-                  height={56}
-                  className="h-9 w-auto lg:hidden"
-                />
+                <div className="rounded-lg bg-black px-2 py-1 lg:hidden">
+                  <Image
+                    src="/images/omnirail-logo.png"
+                    alt="OmniRail"
+                    width={150}
+                    height={35}
+                    className="h-7 w-auto"
+                  />
+                </div>
               </div>
             </div>
 
@@ -102,7 +136,7 @@ export default function LoginPage() {
                   }
 
                   // Persist login identifier for viewing application status.
-                  window.localStorage.setItem("play24x:auth:mobile", mobileFull);
+                  window.localStorage.setItem("omnirail:auth:mobile", mobileFull);
 
                   setStatus("success");
                   setMessage("Login successful");

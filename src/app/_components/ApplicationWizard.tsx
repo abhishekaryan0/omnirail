@@ -57,7 +57,7 @@ export function ApplicationWizard({
   const step3PanelTitle = "Brand Relation Details";
 
   const storageKey = useMemo(
-    () => `play24x:applicationId:${variant}`,
+    () => `omnirail:applicationId:${variant}`,
     [variant],
   );
 

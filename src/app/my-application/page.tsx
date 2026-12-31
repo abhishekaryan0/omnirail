@@ -129,7 +129,7 @@ function MediaBlock({ url, label }: { url: string | null | undefined; label: str
 
 export default function MyApplicationPage() {
   const router = useRouter();
-  const storageKey = useMemo(() => "play24x:auth:mobile", []);
+  const storageKey = useMemo(() => "omnirail:auth:mobile", []);
   const [mobile, setMobile] = useState<string>("");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);

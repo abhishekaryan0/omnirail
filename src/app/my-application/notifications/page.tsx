@@ -6,7 +6,7 @@ import { AdminHeader } from "@/app/admin/_components/AdminHeader";
 import type { NotificationRow } from "../_components/types";
 
 export default function MyNotificationsPage() {
-  const storageKey = useMemo(() => "play24x:auth:mobile", []);
+  const storageKey = useMemo(() => "omnirail:auth:mobile", []);
   const [mobile, setMobile] = useState<string>("");
   const [rows, setRows] = useState<NotificationRow[]>([]);
   const [loading, setLoading] = useState(false);
